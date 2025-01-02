@@ -12,12 +12,17 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background:url('C:\Users\aayus\OneDrive\Desktop\img.jpg');    
+    background:url('img.jpg') no-repeat;
+    background-size: cover;
+    background-position: center;    
 }
 
 .wrapper {
-    width: 420px;
-    background: purple;
+    width: 320px;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     color: #fff;
     border-radius: 10px;
     padding: 30px 40px;
