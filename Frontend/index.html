@@ -3,10 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventory Management System</title>
+    <title>Purwanchal Campus Inventory Management</title>
+    <link rel="stylesheet" href="../Frontend/css/index.css">
 </head>
 <body>
-    
-    
+    <header>
+        <h1>College Inventory Management System</h1>
+    </header>
+
+    <div class="container">
+        <h2>Add New Inventory Item</h2>
+        <form id="addForm">
+            <input type="text" id="itemName" placeholder="Item Name" required>
+            <input type="number" id="quantity" placeholder="Quantity" required>
+            <select id="category">
+                <option value="Books">Books</option>
+                <option value="Lab Equipment">Lab Equipment</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="submit">Add Item</button>
+        </form>
+
+        <h2>Inventory List</h2>
+        <table id="inventoryTable">
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Quantity</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Inventory items will be dynamically added here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Handle adding items to the table
+        document.getElementById('addForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Get form values
+            const itemName = document.getElementById('itemName').value;
+            const quantity = document.getElementById('quantity').value;
+            const category = document.getElementById('category').value;
+
+            // Add to table
+            const tableBody = document.getElementById('inventoryTable').querySelector('tbody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${itemName}</td>
+                <td>${quantity}</td>
+                <td>${category}</td>
+                <td><button onclick="deleteRow(this)">Delete</button></td>
+            `;
+            tableBody.appendChild(row);
+
+            // Clear the form
+            document.getElementById('addForm').reset();
+        });
+
+        // Handle deleting items from the table
+        function deleteRow(button) {
+            const row = button.parentElement.parentElement;
+            row.remove();
+        }
+    </script>
 </body>
 </html>
