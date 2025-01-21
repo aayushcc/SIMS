@@ -1,0 +1,6 @@
+#Aasyush's gitignore list
+node_modules
+package.json
+package-lock.json
+request.rest
+server.js
