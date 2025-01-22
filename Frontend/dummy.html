@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="../Frontend/css/dummy.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../Frontend/js/dummy.js"></script>
+
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Inventory System</div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#inventory" onclick="showSection('inventory')">Inventory</a></li>
+                <li><a href="#about" onclick="showSection('about')">About</a></li>
+                <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>Welcome to the Inventory Management System</h1>
+            <p>Manage and access your inventory data efficiently.</p>
+            <a href="#inventory" class="btn">View Inventory</a>
+        </section>
+
+        <section id="inventory" class="inventory">
+            <h2>Inventory List</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data rows will be dynamically added here -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="about" class="about">
+            <h2>About Us</h2>
+            <p>This system is designed to help our engineering college manage and showcase its inventory effectively.</p>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Contact Us</h2>
+            <p>Email: support@engineeringcollege.edu</p>
+            <p>Phone: +123-456-7890</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Engineering College Inventory Management. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

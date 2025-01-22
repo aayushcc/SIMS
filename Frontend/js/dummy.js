@@ -1,0 +1,54 @@
+// JavaScript for Inventory Management System
+
+// Sample inventory data (this would normally come from a backend API or database)
+const inventoryData = [
+    { name: "Resistor", category: "Electronics", quantity: 200, status: "Available" },
+    { name: "Capacitor", category: "Electronics", quantity: 120, status: "Available" },
+    { name: "Transformer", category: "Electrical", quantity: 15, status: "Low Stock" },
+    { name: "Drill Machine", category: "Tools", quantity: 5, status: "Out of Stock" },
+];
+
+// Function to populate inventory table
+function populateInventoryTable() {
+    const tableBody = document.querySelector("#inventory table tbody");
+
+    inventoryData.forEach(item => {
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = item.name;
+        row.appendChild(nameCell);
+
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent = item.category;
+        row.appendChild(categoryCell);
+
+        const quantityCell = document.createElement("td");
+        quantityCell.textContent = item.quantity;
+        row.appendChild(quantityCell);
+
+        const statusCell = document.createElement("td");
+        statusCell.textContent = item.status;
+        row.appendChild(statusCell);
+
+        tableBody.appendChild(row);
+    });
+}
+
+// Run the function to populate the table on page load
+window.onload = populateInventoryTable;
+
+// Function to toggle the visibility of sections based on the clicked navbar item
+function showSection(sectionId) {
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section => {
+        if (section.id === sectionId) {
+            section.classList.add('active');
+        } else {
+            section.classList.remove('active');
+        }
+    });
+}
+
+// Initially show the home section
+showSection('home');

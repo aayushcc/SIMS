@@ -5,72 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Purwanchal Campus Inventory Management</title>
     <link rel="stylesheet" href="../Frontend/css/index.css">
+    <script src="../Frontend/js/index.js"></script>
 </head>
 <body>
     <header>
         <h1>Purwanchal Campus Inventory Management System</h1>
     </header>
 
-    <div class="container">
-        <h2>Add New Inventory Item</h2>
-        <form id="addForm">
-            <input type="text" id="itemName" placeholder="Item Name" required>
-            <input type="number" id="quantity" placeholder="Quantity" required>
-            <select id="category">
-                <option value="Books">Books</option>
-                <option value="Lab Equipment">Lab Equipment</option>
-                <option value="Furniture">Furniture</option>
-                <option value="Other">Other</option>
-            </select>
-            <button type="submit">Add Item</button>
-        </form>
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#home" onclick="showSection('home')">Home</a></li>
+            <li><a href="#inventory" onclick="showSection('inventory')">Inventory</a></li>
+            <li><a href="#update" onclick="showSection('update')">Update</a></li>
+            <li><a href="#predictions" onclick="showSection('predictions')">Predictions</a></li>
+            <li><a href="#report" onclick="showSection('report')">Report</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="home" class="hero">
+            <h1>Welcome to the Inventory Management System</h1>
+            <p>Manage and access your inventory data efficiently.</p>
+        </section>
 
-        <h2>Inventory List</h2>
-        <table id="inventoryTable">
-            <thead>
-                <tr>
-                    <th>Item Name</th>
-                    <th>Quantity</th>
-                    <th>Category</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Inventory items will be dynamically added here -->
-            </tbody>
-        </table>
-    </div>
-
-    <script>
-        // Handle adding items to the table
-        document.getElementById('addForm').addEventListener('submit', function(event) {
-            event.preventDefault();
-
-            // Get form values
-            const itemName = document.getElementById('itemName').value;
-            const quantity = document.getElementById('quantity').value;
-            const category = document.getElementById('category').value;
-
-            // Add to table
-            const tableBody = document.getElementById('inventoryTable').querySelector('tbody');
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td>${itemName}</td>
-                <td>${quantity}</td>
-                <td>${category}</td>
-                <td><button onclick="deleteRow(this)">Delete</button></td>
-            `;
-            tableBody.appendChild(row);
-
-            // Clear the form
-            document.getElementById('addForm').reset();
-        });
-
-        // Handle deleting items from the table
-        function deleteRow(button) {
-            const row = button.parentElement.parentElement;
-            row.remove();
-        }
-    </script>
+        <section id="inventory" class="inventory">
+            <h2>Inventory List</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data rows will be dynamically added here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
 </body>
 </html>
