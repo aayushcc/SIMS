@@ -37,7 +37,10 @@ function populateInventoryTable() {
 
 
 // Run the function to populate the table on page load
-window.onload = populateInventoryTable;
+window.onload = function() {
+    populateInventoryTable();
+    showSection('home'); // Show 'home' section by default
+};
 
 // Function to toggle the visibility of sections based on the clicked navbar item
 function showSection(sectionId) {
@@ -50,5 +53,3 @@ function showSection(sectionId) {
         }
     });
 }
-// Initially show the home section
-showSection('home');
