@@ -53,3 +53,27 @@ function showSection(sectionId) {
         }
     });
 }
+
+// Add Item Function
+function addItem(event) {
+    event.preventDefault(); // Prevent form submission
+    const name = document.getElementById('itemName').value;
+    const category = document.getElementById('itemCategory').value;
+    const quantity = document.getElementById('itemQuantity').value;
+
+    // Simulate a backend API call (replace this with your actual database logic)
+    console.log(`Adding Item: Name=${name}, Category=${category}, Quantity=${quantity}`);
+    alert('Item added successfully!');
+    event.target.reset(); // Reset the form
+}
+
+// Remove Item Function
+function removeItem(event) {
+    event.preventDefault(); // Prevent form submission
+    const name = document.getElementById('removeItemName').value;
+
+    // Simulate a backend API call (replace this with your actual database logic)
+    console.log(`Removing Item: Name=${name}`);
+    alert('Item removed successfully!');
+    event.target.reset(); // Reset the form
+}

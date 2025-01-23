@@ -9,7 +9,7 @@
 </head>
 <body>
     <header>
-        <h1>Purwanchal Campus Inventory Management System</h1>
+        Purwanchal Campus Inventory Management System
     </header>
 
     <nav class="navbar">
@@ -43,6 +43,29 @@
                 </tbody>
             </table>
         </section>
+
+        <section id="update" class="update">
+            <h2>Update Inventory</h2>
+            <div class="form-container">
+                <!-- Add Item Form -->
+                <form id="addForm" onsubmit="addItem(event)">
+                    <h3>Add Item</h3>
+                    <input type="text" id="itemName" placeholder="Item Name" required>
+                    <input type="text" id="itemCategory" placeholder="Category" required>
+                    <input type="number" id="itemQuantity" placeholder="Quantity" required>
+                    <button type="submit">Add Item</button>
+                </form>
+
+                <!-- Remove Item Form -->
+                <form id="removeForm" onsubmit="removeItem(event)">
+                    <h3>Remove Item</h3>
+                    <input type="text" id="removeItemName" placeholder="Item Name" required>
+                    <button type="submit">Remove Item</button>
+                </form>
+            </div>
+        </section>
+
+
     </main>
 </body>
 </html>

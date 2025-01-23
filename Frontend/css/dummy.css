@@ -1,3 +1,15 @@
+.form-container {
+    margin-top: 20px;
+}
+.form-container form {
+    margin-bottom: 20px;
+}
+.form-container input, .form-container button {
+    margin: 5px;
+    padding: 10px;
+    font-size: 1rem;
+}
+
 section {
     display: none; /* Hide all sections by default */
 }

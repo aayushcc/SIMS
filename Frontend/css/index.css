@@ -2,8 +2,9 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 
+
 section {
-    display: none; 
+display: none; 
 }
 section.active {
     display: block; 
@@ -18,13 +19,19 @@ body {
 }
 
 header {
-    background-color: #ffffff;
     background: transparent;
     backdrop-filter: blur(4px);
     color: #ffffff;
     padding: 1rem;
+    font-size: large;
+    font-weight: bold;
     text-align: center;
     border: 2px solid #0be4b1
+}
+
+h1, h2 {
+    text-align: center;
+    color: #56e9d3;
 }
 
 .navbar {
@@ -32,7 +39,6 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 10px 20px;
-    background-color: #0056b3;
     background: transparent;
     backdrop-filter: blur(4px);
     color: #fff;
@@ -43,10 +49,6 @@ header {
     list-style: none;
     display: flex;
     gap: 15px;
-}
-
-.navbar .nav-links li {
-    display: inline;
 }
 
 .navbar .nav-links a {
@@ -61,15 +63,16 @@ header {
 }
 
 .hero {
-    background: #0056b3;
+    background: transparent;
     color: #fff;
     padding: 50px 20px;
     text-align: center;
 }
 
 .inventory {
+    background: white;
     padding: 20px;
-    background: #fff;
+    
 }
 
 .inventory table {
@@ -87,4 +90,16 @@ header {
 .inventory table th {
     background: #0056b3;
     color: #fff;
+}
+
+.form-container {
+    margin-top: 20px;
+}
+.form-container form {
+    margin-bottom: 20px;
+}
+.form-container input, .form-container button {
+    margin: 5px;
+    padding: 10px;
+    font-size: 1rem;
 }
