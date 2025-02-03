@@ -19,7 +19,7 @@ app = Flask(
 # MySQL connection string format:
 # 'mysql://username:password@hostname/database_name'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://root:bbu%25%263786bvi%40@localhost:3306/inventory'
-app.config['SECRET_KEY'] = 'your_secret_key'  # Required for session management
+app.config['SECRET_KEY'] = 'your_secret_key'  # Change to a strong, unique key
 db = SQLAlchemy(app)
 
 class User(db.Model):
@@ -42,8 +42,12 @@ with app.app_context():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form['email']
-        password = request.form['password']
+        email = request.form.get('email')
+        password = request.form.get('password')
+        if not email or not password:
+            flash('Email and password are required', 'danger')
+            return redirect(url_for('login'))
+        
         user = User.query.filter_by(email=email).first()
         if user and user.check_password(password):
             session['user_id'] = user.user_id
