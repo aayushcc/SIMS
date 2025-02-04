@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, request, redirect, url_for, session, flash
+from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
 from flask_sqlalchemy import SQLAlchemy
 import bcrypt
 
@@ -12,17 +12,16 @@ frontend_path = os.path.join(base_dir, "../frontend")
 # Initialize Flask app with correct paths
 app = Flask(
     __name__,
-    template_folder=frontend_path,  # Directly points to the frontend folder for HTML files
+    template_folder=frontend_path,  # Points to the folder containing your HTML files
     static_folder=os.path.join(frontend_path, "static")  # Points to frontend/static for assets
 )
 
-# MySQL connection string format:
-# 'mysql://username:password@hostname/database_name'
+# MySQL connection string format: 'mysql://username:password@hostname/database_name'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://root:bbu%25%263786bvi%40@localhost:3306/inventory'
 app.config['SECRET_KEY'] = 'your_secret_key'  # Change to a strong, unique key
 db = SQLAlchemy(app)
 
-class User(db.Model):
+class Users(db.Model):
     user_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(255), unique=True, nullable=False)
@@ -31,6 +30,7 @@ class User(db.Model):
     def __init__(self, name, email, password):
         self.name = name
         self.email = email
+        # bcrypt.hashpw converts the password into a hashed (scrambled) version for security
         self.password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')   
 
     def check_password(self, password):
@@ -42,19 +42,35 @@ with app.app_context():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form.get('email')
-        password = request.form.get('password')
-        if not email or not password:
-            flash('Email and password are required', 'danger')
-            return redirect(url_for('login'))
-        
-        user = User.query.filter_by(email=email).first()
-        if user and user.check_password(password):
-            session['user_id'] = user.user_id
-            flash('Login successful!', 'success')
-            return redirect(url_for('home'))
+        # Check if the request is from JavaScript (JSON) or a normal form submission
+        if request.is_json:
+            data = request.get_json()
+            email = data.get('email')
+            password = data.get('password')
+            if not email or not password:
+                return jsonify({'success': False, 'error': 'Email and password are required'})
+            
+            users = Users.query.filter_by(email=email).first()
+            if users and users.check_password(password):
+                session['user_id'] = users.user_id
+                return jsonify({'success': True, 'message': 'Login successful'})
+            else:
+                return jsonify({'success': False, 'error': 'Invalid email or password'})
         else:
-            flash('Invalid email or password', 'danger')
+            # Handle normal form submission
+            email = request.form.get('email')
+            password = request.form.get('password')
+            if not email or not password:
+                flash('Email and password are required', 'danger')
+                return redirect(url_for('login'))
+            
+            users = Users.query.filter_by(email=email).first()
+            if users and users.check_password(password):
+                session['user_id'] = users.user_id
+                flash('Login successful!', 'success')
+                return redirect(url_for('home'))
+            else:
+                flash('Invalid email or password', 'danger')
     return render_template("login.html")
 
 @app.route('/home')
