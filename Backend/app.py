@@ -79,6 +79,9 @@ def home():
         return redirect(url_for('login'))
     return render_template("index.html")
 
+
+
+
 if __name__ == "__main__":
     print("Template folder:", os.path.abspath(app.template_folder))
     app.run(debug=True)
