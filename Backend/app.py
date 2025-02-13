@@ -36,6 +36,19 @@ class Users(db.Model):
     def check_password(self, password):
         return bcrypt.checkpw(password.encode('utf-8'), self.password.encode('utf-8'))
 
+class Inventory(db.Model):
+    item_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    item_name = db.Column(db.String(100), nullable=False)
+    category = db.Column(db.String(100), nullable=False)
+    quantity = db.Column(db.Integer, nullable=False)
+    status = db.Column(db.String(50), nullable=False)
+
+    def __init__(self, item_name, category, quantity, status):
+        self.item_name = item_name
+        self.category = category
+        self.quantity = quantity
+        self.status = status
+
 with app.app_context():
     db.create_all()
 
@@ -80,7 +93,18 @@ def home():
     return render_template("index.html")
 
 
-
+@app.route('/api/inventory', methods=['GET'])
+def get_inventory():
+    inventory_items = Inventory.query.all()
+    inventory_list = []
+    for item in inventory_items:
+        inventory_list.append({
+            'item_name': item.item_name,
+            'category': item.category,
+            'quantity': item.quantity,
+            'status': item.status
+        })
+    return jsonify(inventory_list)
 
 if __name__ == "__main__":
     print("Template folder:", os.path.abspath(app.template_folder))
