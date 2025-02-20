@@ -9,6 +9,7 @@
 </head>
 
 <body>
+
     <nav class="navbar">
         <div class="logo-container">
             <a href="{{ url_for('home') }}">
@@ -30,10 +31,11 @@
 
     <main>
 
+        <input type="text" id="search" placeholder="Search inventory..." onkeyup="searchInventory()">
+
         <h2>Inventory List</h2>
 
-        <input type="text" id="search" placeholder="Search inventory..." onkeyup="searchInventory()">
-        
+        <div class="table">
             <table>
                 <thead>
                     <tr>
@@ -47,8 +49,10 @@
                     <!-- Data rows will be dynamically added here -->
                 </tbody>
             </table>
+        </div>
 
     </main>
+
     <script src="{{ url_for('static', filename='js/index.js') }}"></script>
 </body>
 </html>

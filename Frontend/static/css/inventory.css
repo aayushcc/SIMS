@@ -11,7 +11,9 @@ body {
     padding: 0;
     background: url('../images/login-wall.jpg') no-repeat;
     background-color: #ffffff;
-    overflow-x: hidden; /* Disable horizontal scrolling */
+    overflow-x: hidden;
+     /* Disable horizontal scrolling */
+
 }
 
 /* Logo container */
@@ -94,47 +96,48 @@ h1 {
 h2 {
     text-align: center;
     position: relative;
-    top: 150px;
+    top: 50px;
     color: rgb(169, 9, 255);
 }
 
-* Search Bar */
+
+
+/* Search Bar */
 #search {
-    width: 60%;
+    width: 40%;
     padding: 12px;
     font-size: 18px;
-    margin: 150px auto 15px;
+    margin: 157px auto 15px;
     display: block;
     border: 2px solid #004080;
     border-radius: 8px;
     box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    background-color: rgba(0, 0, 0, 0.5);
+ 
 }
 
-table {
+.table table {
+    width: 90%;                 /* Table takes up 90% of its container's width */
+    max-width: 800px;           /* It won't get wider than 800px */
+    margin: 20px auto;          /* 20px top and bottom; auto centers it left/right */
     position: relative;
-    top: 150px;
+    top: 50px;                  /* Moves the table down 50px from its normal spot */
+    border-collapse: separate; /* Allows rounded corners to show properly */
+    border-spacing: 0;          /* No extra space between cells */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow for a modern, lifted look */
+    border-radius: 8px;         /* Rounded corners for a smooth, modern style */
+    overflow: hidden;           /* Keeps everything neatly inside the rounded corners */
+   
 }
 
-
-.inventory {
-    background: white;
-    padding: 20px;
-    
+.table table th,
+.table table td {
+   
+    padding: 10px;           /* Space inside cells for better readability */
+    text-align: left;        /* Left-align text for clarity */
 }
 
-.inventory table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-}
-
-.inventory table th, .inventory table td {
-    border: 1px solid #ddd;
-    padding: 10px;
-    text-align: left;
-}
-
-.inventory table th {
-    background: #0056b3;
-    color: #fff;
+.table table th {
+    background-color: rgba(0, 86, 179, 0.8); /* Translucent blue background for header cells */
+   
 }
