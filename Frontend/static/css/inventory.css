@@ -98,8 +98,19 @@ h2 {
     color: rgb(169, 9, 255);
 }
 
+* Search Bar */
+#search {
+    width: 60%;
+    padding: 12px;
+    font-size: 18px;
+    margin: 150px auto 15px;
+    display: block;
+    border: 2px solid #004080;
+    border-radius: 8px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
 table {
-    text-align: center;
     position: relative;
     top: 150px;
 }
@@ -126,18 +137,4 @@ table {
 .inventory table th {
     background: #0056b3;
     color: #fff;
-}
-
-.form-container {
-    margin-top: 20px;
-}
-
-.form-container form {
-    margin-bottom: 20px;
-}
-
-.form-container input, .form-container button {
-    margin: 5px;
-    padding: 10px;
-    font-size: 1rem;
 }

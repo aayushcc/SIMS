@@ -98,6 +98,22 @@ def inventory():
         return redirect(url_for('login'))
     return render_template("inventory.html")
 
+@app.route('/api/inventory')
+def api_inventory():
+    if 'user_id' not in session:
+        return jsonify({'success': False, 'error': 'Unauthorized'})
+
+    inventory_items = Inventory.query.all()
+    inventory_data = [{
+        'item_name': item.item_name,
+        'category': item.category,
+        'quantity': item.quantity,
+        'status': item.status
+    } for item in inventory_items]
+
+    return jsonify({'success': True, 'inventory': inventory_data})
+
+
 @app.route('/report')
 def report():
     if 'user_id' not in session:
@@ -109,19 +125,6 @@ def update():
     if 'user_id' not in session:
         return redirect(url_for('login'))
     return render_template("update.html")
-
-@app.route('/api/inventory', methods=['GET'])
-def get_inventory():
-    inventory_items = Inventory.query.all()
-    inventory_list = []
-    for item in inventory_items:
-        inventory_list.append({
-            'item_name': item.item_name,
-            'category': item.category,
-            'quantity': item.quantity,
-            'status': item.status
-        })
-    return jsonify(inventory_list)
 
 if __name__ == "__main__":
     print("Template folder:", os.path.abspath(app.template_folder))
