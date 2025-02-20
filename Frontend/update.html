@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purwanchal Campus Inventory Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#home" onclick="showSection('home')">Home</a></li>
+            <li><a href="#inventory" onclick="showSection('inventory')">Inventory</a></li>
+            <li><a href="#update" onclick="showSection('update')">Update</a></li>
+            <li><a href="#predictions" onclick="showSection('predictions')">Predictions</a></li>
+            <li><a href="#report" onclick="showSection('report')">Report</a></li>
+        </ul>
+    </nav>
+    <main>
+
+            <h2>Update Inventory</h2>
+            <div class="form-container">
+                <!-- Add Item Form -->
+                <form id="addForm" onsubmit="addItem(event)">
+                    <h3>Add Item</h3>
+                    <input type="text" id="itemName" placeholder="Item Name" required>
+                    <input type="text" id="itemCategory" placeholder="Category" required>
+                    <input type="number" id="itemQuantity" placeholder="Quantity" required>
+                    <button type="submit">Add Item</button>
+                </form>
+
+                <!-- Remove Item Form -->
+                <form id="removeForm" onsubmit="removeItem(event)">
+                    <h3>Remove Item</h3>
+                    <input type="text" id="removeItemName" placeholder="Item Name" required>
+                    <input type="number" id="quantity" placeholder="Item Quantity" required>
+                    <button type="submit">Remove Item</button>
+                </form>
+            </div>
+    </main>
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+</body>
+</html>
