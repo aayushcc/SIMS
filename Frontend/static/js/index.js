@@ -142,23 +142,7 @@ document.addEventListener('DOMContentLoaded', function() {
       });
   }
   
-  /**
-   * Toggles visibility of sections based on the clicked navigation item.
-   * Adds 'active' class to the visible section.
-   */
-  function showSection(sectionId) {
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-      if (section.id === sectionId) {
-        section.classList.add('active');
-        section.style.display = 'block';
-      } else {
-        section.classList.remove('active');
-        section.style.display = 'none';
-      }
-    });
-  }
-  
+
   /**
    * Adds an inventory item.
    * Note: This is a placeholder. The backend POST endpoint for /api/inventory

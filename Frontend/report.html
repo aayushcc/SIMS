@@ -9,11 +9,10 @@
 <body>
     <nav class="navbar">
         <ul class="nav-links">
-            <li><a href="#home" onclick="showSection('home')">Home</a></li>
-            <li><a href="#inventory" onclick="showSection('inventory')">Inventory</a></li>
-            <li><a href="#update" onclick="showSection('update')">Update</a></li>
-            <li><a href="#predictions" onclick="showSection('predictions')">Predictions</a></li>
-            <li><a href="#report" onclick="showSection('report')">Report</a></li>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
+            <li><a href="{{ url_for('update') }}">Update</a></li>
+            <li><a href="{{ url_for('report') }}">Report</a></li>
         </ul>
     </nav>
     <main>

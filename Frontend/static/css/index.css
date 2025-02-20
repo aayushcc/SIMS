@@ -16,34 +16,15 @@ body {
     padding: 0;
     background: url('../images/login-wall.jpg') no-repeat;
     background-color: #ffffff;
+    overflow-x: hidden; /* Disable horizontal scrolling */
 }
 
-header {
-    background: transparent;
-    backdrop-filter: blur(4px);
-    color: #ffffff;
-    padding: 1rem;
-    font-size: large;
-    font-weight: bold;
-    text-align: center;
-    border: 2px solid #0be4b1
-}
 
 h1, h2 {
     text-align: center;
-    color: #56e9d3;
+    color: rgb(169, 9, 255);
 }
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 20px;
-    background: transparent;
-    backdrop-filter: blur(4px);
-    color: #fff;
-    border: 2px solid #0be4b1;
-}
 
 .navbar .nav-links {
     list-style: none;
@@ -51,16 +32,6 @@ h1, h2 {
     gap: 15px;
 }
 
-.navbar .nav-links a {
-    text-decoration: none;
-    color: #fff;
-    font-weight: bold;
-    transition: color 0.3s ease;
-}
-
-.navbar .nav-links a:hover {
-    color: #0aade8;
-}
 
 .hero {
     background: transparent;
@@ -102,4 +73,79 @@ h1, h2 {
     margin: 5px;
     padding: 10px;
     font-size: 1rem;
+}
+
+
+/* Overall navbar container */
+/* Overall navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Pushes logo and menu items apart */
+    align-items: center;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.3); /* Transparent background */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Ensures the navbar stays on top */
+    box-sizing: border-box; /* Ensures padding doesn't cause overflow */
+}
+
+/* Prevent navbar overflow */
+
+
+/* Logo container */
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+/* Logo image style */
+.logo {
+    width: 260px; /* Adjust the size of the logo */
+    height: auto;
+    margin-right: 10px; /* Space between logo and title */
+}
+
+/* Navbar title */
+.navbar header {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff; /* Title color */
+    text-transform: uppercase; /* Capitalize the title */
+}
+/* Navigation links container */
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0 2% 0 0;
+    padding: 0;
+    height: 100%; /* Ensure it matches navbar height */
+    align-items: center; /* Align items vertically */
+}
+
+/* Individual navigation items */
+.nav-links li {
+    margin-left: 20px; /* Space between each item */
+    height: 100%; /* Full height */
+    display: flex; /* Make sure links take full height */
+    align-items: center; /* Align text vertically */
+}
+
+/* Links styling */
+.nav-links a {
+    text-decoration: none;
+    color: #fff; /* Default link color */
+    font-size: 16px;
+    padding: 15px 20px; /* Increase padding for better clickability */
+    display: block; /* Makes the link take full available space */
+    height: 100%; /* Ensures full vertical clickability */
+    transition: background-color 0.3s, color 0.3s; /* Smooth transitions */
+}
+
+/* Hover effect - Transparent Dark */
+.nav-links a:hover {
+    background-color: rgba(0, 0, 0, 0.8); /* Transparent dark effect */
+    color: #ddd; /* Lighter text color on hover */
 }

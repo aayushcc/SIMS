@@ -92,6 +92,23 @@ def home():
         return redirect(url_for('login'))
     return render_template("index.html")
 
+@app.route('/inventory')
+def inventory():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    return render_template("inventory.html")
+
+@app.route('/report')
+def report():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    return render_template("report.html")
+
+@app.route('/update')
+def update():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    return render_template("update.html")
 
 @app.route('/api/inventory', methods=['GET'])
 def get_inventory():
