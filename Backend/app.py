@@ -36,18 +36,7 @@ class Users(db.Model):
     def check_password(self, password):
         return bcrypt.checkpw(password.encode('utf-8'), self.password.encode('utf-8'))
 
-class Inventory(db.Model):
-    item_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    item_name = db.Column(db.String(100), nullable=False)
-    category = db.Column(db.String(100), nullable=False)
-    quantity = db.Column(db.Integer, nullable=False)
-    status = db.Column(db.String(50), nullable=False)
 
-    def __init__(self, item_name, category, quantity, status):
-        self.item_name = item_name
-        self.category = category
-        self.quantity = quantity
-        self.status = status
 
 with app.app_context():
     db.create_all()
@@ -98,12 +87,26 @@ def inventory():
         return redirect(url_for('login'))
     return render_template("inventory.html")
 
+class items(db.Model):
+    item_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    item_name = db.Column(db.String(100), nullable=False)
+    category = db.Column(db.String(100), nullable=False)
+    quantity = db.Column(db.Integer, nullable=False)
+    status = db.Column(db.String(50), nullable=False)
+
+    def __init__(self, item_name, category, quantity, status):
+        self.item_name = item_name
+        self.category = category
+        self.quantity = quantity
+        self.status = status
+
+
 @app.route('/api/inventory')
 def api_inventory():
     if 'user_id' not in session:
         return jsonify({'success': False, 'error': 'Unauthorized'})
 
-    inventory_items = Inventory.query.all()
+    inventory_items = inventory.query.all()
     inventory_data = [{
         'item_name': item.item_name,
         'category': item.category,
