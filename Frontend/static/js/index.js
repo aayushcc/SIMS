@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function fetchInventory() {
-    fetch("/api/inventory")  // Ensure you create this route in Flask
+    fetch("/api/inventory")
         .then(response => response.json())
         .then(data => {
             if (data.success) {
@@ -26,7 +26,7 @@ function populateTable(inventory) {
             <td>${item.item_name}</td>
             <td>${item.category}</td>
             <td>${item.quantity}</td>
-            <td>${item.status}</td>
+            <td>${item.unit_price}</td>
         `;
 
         tableBody.appendChild(row);
