@@ -1,5 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
+
+
+<datalist id="departments">
+    <!-- Each option's value attribute is set to the department name directly -->
+    <option value="Civil Engineering">
+    <option value="Department of Architecture">
+    <option value="Electronics and Computer Engineering">
+    <option value="Applied Sciences">
+    <option value="Mechanical Engineering">
+    <option value="Agricultural Engineering">
+    <option value="Electrical Engineering">
+  </datalist>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,7 +51,9 @@
                     <input type="text" id="itemCategory" placeholder="Category" required>
                     <input type="number" id="itemQuantity" placeholder="Quantity" required>
                     <input type="number" id="unitPrice" placeholder="Unit Price" required>
-                    <input type="text" id="department" placeholder="Department" required>
+                    <input type="text" id="departmentInput" list="departments">
+                    <input type="date" id="receivedDate" placeholder="Received Date" required>
+                    <input type="text" id="remarks" placeholder="Remarks" required>
                     <button type="submit">Add Item</button>
                 </form>
 

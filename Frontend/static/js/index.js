@@ -43,3 +43,64 @@ function searchInventory() {
         row.style.display = text.includes(input) ? "" : "none";
     });
 }
+
+// Define the list of valid department options.
+// Replace or modify these names if you have a different list.
+const validOptions = [
+    "Civil Engineering",
+    "Department of Architecture",
+    "Electronics and Computer Engineering",
+    "Applied Sciences",
+    "Mechanical Engineering",
+    "Agricultural Engineering",
+    "Electrical Engineering"
+  ];
+  
+  // Get the input element by its new id. (Ensure it matches the id in your HTML)
+  const inputField = document.getElementById('departmentInput');
+  
+  // Add an event listener that triggers when the input loses focus (when the user clicks away)
+  inputField.addEventListener('blur', function() {
+    // Check if the entered value is one of the valid options
+    if (!validOptions.includes(inputField.value)) {
+      // Show an alert if the input is not valid
+      alert("Please select a valid option from the list.");
+      // Clear the input field if the value is not valid
+      inputField.value = "";
+    }
+  });
+  
+
+
+  document.addEventListener("DOMContentLoaded", function () {
+    function addItem(event) {
+        event.preventDefault(); // Prevent form from reloading
+
+        // Capture form data
+        const itemData = {
+            name: document.getElementById("itemName").value,
+            category: document.getElementById("itemCategory").value,
+            quantity: parseInt(document.getElementById("itemQuantity").value),
+            unit_price: parseFloat(document.getElementById("unitPrice").value),
+            department: document.getElementById("department").value,
+            received_date: document.getElementById("receivedDate").value,
+            remarks: document.getElementById("remarks").value
+        };
+
+        // Send data to Flask backend
+        fetch("/add_item", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(itemData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert(data.message); // Show success message
+            document.getElementById("addForm").reset(); // Clear form after submission
+        })
+        .catch(error => console.error("Error:", error));
+    }
+
+    // Attach function to the form
+    document.getElementById("addForm").addEventListener("submit", addItem);
+});
