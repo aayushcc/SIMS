@@ -142,74 +142,92 @@ class Items(db.Model):
     department_name = db.Column(db.String(50), nullable=False)
     supplier_id = db.Column(db.String(8), nullable=False)
 
+# Define the Supplier table
+class Supplier(db.Model):
+    __tablename__ = 'suppliers' 
+    supplier_id = db.Column(db.Integer, primary_key=True)
+    supplier_name = db.Column(db.String(100), nullable=False)
+    contact_info = db.Column(db.String(255), nullable=True)
+
 # Define the StoreReceipt table
 class StoreReceipt(db.Model):
     receipt_id = db.Column(db.String(8), primary_key=True)
     item_id = db.Column(db.String(8), db.ForeignKey('items.item_id'), nullable=False)
-    supplier_id = db.Column(db.String(8), db.ForeignKey('items.supplier_id'), nullable=False)
+    supplier_id = db.Column(db.String(8), db.ForeignKey('supplier.supplier_id'), nullable=False)
     quantity_received = db.Column(db.Integer, nullable=False)
     received_date = db.Column(db.String(20), nullable=False)
     remarks = db.Column(db.String(200), nullable=True)
 
-# Create tables (Run this once before starting the app)
-with app.app_context():
-    db.create_all()
 
-@app.route('/add_item', methods=['POST'])
-def add_item():
-    try:
-        data = request.get_json()
+@app.route('/get_suppliers')
+def get_suppliers():
+    # Query all suppliers from the database
+    suppliers = Supplier.query.all()  # Use the correct model name
+    
+    # Convert each supplier object to a dictionary
+    suppliers_list = [{"supplier_id": supplier.supplier_id, "supplier_name": supplier.supplier_name} for supplier in suppliers]
+    
+    return jsonify(suppliers_list)  # Return JSON response
 
-        item_name = data["name"]
-        category = data["category"]
-        quantity = data["quantity"]
-        unit_price = data["unit_price"]
-        department_name = data["department"]
-        received_date = data["received_date"]
-        remarks = data["remarks"]
 
-        # Check if item exists
-        existing_item = Items.query.filter_by(item_name=item_name).first()
+# @app.route('/api/update', methods=['POST'])
+# def api_update():
+#     try:
+#         data = request.get_json()
 
-        if existing_item:
-            # If item exists, update quantity
-            existing_item.quantity += quantity
-            db.session.commit()
-            item_id = existing_item.item_id
-        else:
-            # If item is new, generate new IDs
-            item_id = str(uuid.uuid4())[:8]
-            supplier_id = str(uuid.uuid4())[:8]
+#         item_name = data["name"]
+#         category = data["category"]
+#         quantity = data["quantity"]
+#         unit_price = data["unit_price"]
+#         department_name = data["department"]
+#         received_date = data["received_date"]
+#         remarks = data["remarks"]
 
-            new_item = Items(
-                item_id=item_id,
-                item_name=item_name,
-                category=category,
-                quantity=quantity,
-                unit_price=unit_price,
-                department_name=department_name,
-                supplier_id=supplier_id
-            )
-            db.session.add(new_item)
-            db.session.commit()
+#         # Check if item exists
+#         existing_item = Items.query.filter_by(item_name=item_name).first()
 
-        # Insert into StoreReceipt
-        receipt_id = str(uuid.uuid4())[:8]
+#         if existing_item:
+#             # If item exists, update quantity and use its supplier_id
+#             existing_item.quantity += quantity
+#             supplier_id = existing_item.supplier_id  # Get existing supplier_id
+#             db.session.commit()
+#             item_id = existing_item.item_id
+#         else:
+#             # If item is new, generate new IDs
+#             item_id = str(uuid.uuid4())[:8]
+#             supplier_id = str(uuid.uuid4())[:8]
 
-        new_receipt = StoreReceipt(
-            receipt_id=receipt_id,
-            item_id=item_id,
-            quantity_received=quantity,
-            received_date=received_date,
-            remarks=remarks
-        )
-        db.session.add(new_receipt)
-        db.session.commit()
+#             new_item = Items(
+#                 item_id=item_id,
+#                 item_name=item_name,
+#                 category=category,
+#                 quantity=quantity,
+#                 unit_price=unit_price,
+#                 department_name=department_name,
+#                 supplier_id=supplier_id
+#             )
+#             db.session.add(new_item)
+#             db.session.commit()
 
-        return jsonify({"message": "Item added successfully!"})
+#         # Insert into StoreReceipt including supplier_id
+#         receipt_id = str(uuid.uuid4())[:8]
 
-    except Exception as e:
-        return jsonify({"error": str(e)})
+#         new_receipt = StoreReceipt(
+#             receipt_id=receipt_id,
+#             item_id=item_id,
+#             supplier_id=supplier_id,  # Now we include supplier_id here!
+#             quantity_received=quantity,
+#             received_date=received_date,
+#             remarks=remarks
+#         )
+#         db.session.add(new_receipt)
+#         db.session.commit()
+
+#         return jsonify({"message": "Item added successfully!"})
+
+#     except Exception as e:
+#         return jsonify({"error": str(e)})
+
 
 if __name__ == "__main__":
     print("Template folder:", os.path.abspath(app.template_folder))

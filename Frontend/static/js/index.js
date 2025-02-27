@@ -1,5 +1,33 @@
+function fetchSuppliers() {
+    fetch('/get_suppliers')
+      .then(response => response.json())
+      .then(suppliers => {
+        const supplierSelect = document.getElementById('supplier-select');
+        if (!supplierSelect) {
+            console.error('Element with id "supplier-select" not found.');
+            return;
+        }
+
+        // Optionally add a default option
+        const defaultOption = document.createElement('option');
+        defaultOption.text = 'Select a supplier';
+        defaultOption.value = '';
+        supplierSelect.appendChild(defaultOption);
+
+        // Loop through each supplier and add an option element
+        suppliers.forEach(supplier => {
+          const option = document.createElement('option');
+            option.value = supplier.supplier_id;      // Use the JSON key "supplier_id"
+          option.text = supplier.supplier_name;       // Use the JSON key "supplier_name"
+          supplierSelect.appendChild(option);
+        });
+      })
+      .catch(error => console.error('Error fetching suppliers:', error));
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     fetchInventory();
+    fetchSuppliers();
 });
 
 function fetchInventory() {
@@ -70,6 +98,30 @@ const validOptions = [
     }
   });
   
+  function fetchSuppliers() {
+    fetch('/get_suppliers')
+      .then(response => response.json())
+      .then(suppliers => {
+        const supplierSelect = document.getElementById('supplier-select');
+  
+        // Optionally add a default option
+        const defaultOption = document.createElement('option');
+        defaultOption.text = 'Select a supplier';
+        defaultOption.value = '';
+        supplierSelect.appendChild(defaultOption);
+  
+        // Loop through each supplier and add an option element
+        suppliers.forEach(supplier => {
+          const option = document.createElement('option');
+          option.value = supplier.supplier_id;      // Use the JSON key "supplier_id"
+          option.text = supplier.supplier_name;       // Use the JSON key "supplier_name"
+          supplierSelect.appendChild(option);
+        });
+      })
+      .catch(error => console.error('Error fetching suppliers:', error));
+  }
+  
+
 
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -88,7 +140,7 @@ const validOptions = [
         };
 
         // Send data to Flask backend
-        fetch("/add_item", {
+        fetch("/api/update", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(itemData)
