@@ -9,6 +9,8 @@ body {
     margin: 0;
     padding: 0;
     background: url('../images/login-wall.jpg') no-repeat;
+    background-repeat: no-repeat; /* Prevent repeating */
+    background-attachment: fixed; /* Make it non-scrollable */
     background-color: #ffffff;
     overflow-x: hidden; /* Disable horizontal scrolling */
 }

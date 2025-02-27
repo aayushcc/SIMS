@@ -12,6 +12,8 @@ body {
     background: url('../images/login-wall.jpg') no-repeat;
     background-color: #ffffff;
     overflow-x: hidden;
+    background-repeat: no-repeat; /* Prevent repeating */
+    background-attachment: fixed; /* Make it non-scrollable */
      /* Disable horizontal scrolling */
 
 }
@@ -138,6 +140,17 @@ h2 {
 }
 
 .table table th {
-    background-color: rgba(0, 86, 179, 0.8); /* Translucent blue background for header cells */
+    background-color: rgba(9, 98, 194, 0.8); /* Translucent blue background for header cells */
    
+}
+
+.table tbody {
+    color: rgb(230, 225, 255);
+}
+
+.table tbody tr:nth-child(odd) {
+    background-color: rgba(0, 0, 0, 0.2); /* Light grey background for odd rows */
+}
+.table tbody tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.5); /* Dark grey background for even rows */
 }
