@@ -2,6 +2,7 @@ import os
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
 from flask_sqlalchemy import SQLAlchemy
 import bcrypt
+import uuid
 
 # Get the absolute path of the backend directory
 base_dir = os.path.abspath(os.path.dirname(__file__))
@@ -87,19 +88,19 @@ def inventory():
         return redirect(url_for('login'))
     return render_template("inventory.html")
 
-class Items(db.Model):
-    __tablename__ = 'items'
-    item_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    item_name = db.Column(db.String(100), nullable=False)
-    category = db.Column(db.String(100), nullable=True)  # only category is nullable
-    quantity = db.Column(db.Integer, nullable=False)
-    unit_price = db.Column(db.String(50), nullable=False)
+# class Items(db.Model):
+#     __tablename__ = 'items'
+#     item_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+#     item_name = db.Column(db.String(100), nullable=False)
+#     category = db.Column(db.String(100), nullable=True)  # only category is nullable
+#     quantity = db.Column(db.Integer, nullable=False)
+#     unit_price = db.Column(db.String(50), nullable=False)
 
-    def __init__(self, item_name, category, quantity, unit_price):
-        self.item_name = item_name
-        self.category = category
-        self.quantity = quantity
-        self.unit_price = unit_price
+#     def __init__(self, item_name, category, quantity, unit_price):
+#         self.item_name = item_name
+#         self.category = category
+#         self.quantity = quantity
+#         self.unit_price = unit_price
 
 
 
@@ -130,6 +131,85 @@ def update():
     if 'user_id' not in session:
         return redirect(url_for('login'))
     return render_template("update.html")
+
+# Define the Items table
+class Items(db.Model):
+    item_id = db.Column(db.String(8), primary_key=True)
+    item_name = db.Column(db.String(100), unique=True, nullable=False)
+    category = db.Column(db.String(50), nullable=True)
+    quantity = db.Column(db.Integer, nullable=False)
+    unit_price = db.Column(db.Float, nullable=False)
+    department_name = db.Column(db.String(50), nullable=False)
+    supplier_id = db.Column(db.String(8), nullable=False)
+
+# Define the StoreReceipt table
+class StoreReceipt(db.Model):
+    receipt_id = db.Column(db.String(8), primary_key=True)
+    item_id = db.Column(db.String(8), db.ForeignKey('items.item_id'), nullable=False)
+    supplier_id = db.Column(db.String(8), db.ForeignKey('items.supplier_id'), nullable=False)
+    quantity_received = db.Column(db.Integer, nullable=False)
+    received_date = db.Column(db.String(20), nullable=False)
+    remarks = db.Column(db.String(200), nullable=True)
+
+# Create tables (Run this once before starting the app)
+with app.app_context():
+    db.create_all()
+
+@app.route('/add_item', methods=['POST'])
+def add_item():
+    try:
+        data = request.get_json()
+
+        item_name = data["name"]
+        category = data["category"]
+        quantity = data["quantity"]
+        unit_price = data["unit_price"]
+        department_name = data["department"]
+        received_date = data["received_date"]
+        remarks = data["remarks"]
+
+        # Check if item exists
+        existing_item = Items.query.filter_by(item_name=item_name).first()
+
+        if existing_item:
+            # If item exists, update quantity
+            existing_item.quantity += quantity
+            db.session.commit()
+            item_id = existing_item.item_id
+        else:
+            # If item is new, generate new IDs
+            item_id = str(uuid.uuid4())[:8]
+            supplier_id = str(uuid.uuid4())[:8]
+
+            new_item = Items(
+                item_id=item_id,
+                item_name=item_name,
+                category=category,
+                quantity=quantity,
+                unit_price=unit_price,
+                department_name=department_name,
+                supplier_id=supplier_id
+            )
+            db.session.add(new_item)
+            db.session.commit()
+
+        # Insert into StoreReceipt
+        receipt_id = str(uuid.uuid4())[:8]
+
+        new_receipt = StoreReceipt(
+            receipt_id=receipt_id,
+            item_id=item_id,
+            quantity_received=quantity,
+            received_date=received_date,
+            remarks=remarks
+        )
+        db.session.add(new_receipt)
+        db.session.commit()
+
+        return jsonify({"message": "Item added successfully!"})
+
+    except Exception as e:
+        return jsonify({"error": str(e)})
 
 if __name__ == "__main__":
     print("Template folder:", os.path.abspath(app.template_folder))
