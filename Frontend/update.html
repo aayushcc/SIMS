@@ -55,10 +55,12 @@
                     <input type="date" id="receivedDate" placeholder="Received Date" required>
                     <input type="text" id="remarks" placeholder="Remarks" >
 
-                    <label for="supplier-select">Select Supplier:</label>
-                    <select id="supplier-select" name="supplier_id">
+                    <label for="supplierInput">Select Supplier:</label>
+                    <input list="supplierList" id="supplierInput" name="supplier_id" placeholder="Type to search..." autocomplete="off">
+                    <datalist id="supplierList">
                       <!-- Options will be dynamically added here -->
-                    </select>
+                    </datalist>
+                    
                     
                     <button type="submit">Add Item</button>
                 </form>

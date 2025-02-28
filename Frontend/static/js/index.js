@@ -102,24 +102,37 @@ const validOptions = [
     fetch('/get_suppliers')
       .then(response => response.json())
       .then(suppliers => {
-        const supplierSelect = document.getElementById('supplier-select');
-  
-        // Optionally add a default option
-        const defaultOption = document.createElement('option');
-        defaultOption.text = 'Select a supplier';
-        defaultOption.value = '';
-        supplierSelect.appendChild(defaultOption);
-  
+        const supplierInput = document.getElementById('supplierInput');
+        const dataList = document.getElementById('supplierList');
+
+        // Clear previous options
+        dataList.innerHTML = '';
+
         // Loop through each supplier and add an option element
         suppliers.forEach(supplier => {
           const option = document.createElement('option');
-          option.value = supplier.supplier_id;      // Use the JSON key "supplier_id"
-          option.text = supplier.supplier_name;       // Use the JSON key "supplier_name"
-          supplierSelect.appendChild(option);
+          option.value = `${supplier.supplier_id} - ${supplier.supplier_name}`; // Show both ID and name
+          dataList.appendChild(option);
         });
       })
       .catch(error => console.error('Error fetching suppliers:', error));
-  }
+}
+
+// Validate input to ensure it matches a valid supplier
+document.getElementById('supplierInput').addEventListener('blur', function () {
+    const inputField = document.getElementById('supplierInput');
+    const dataList = document.getElementById('supplierList');
+    const validOptions = Array.from(dataList.options).map(option => option.value);
+
+    if (!validOptions.includes(inputField.value)) {
+        alert("Please select a valid supplier from the list.");
+        inputField.value = ""; // Clear input if invalid
+    }
+});
+
+// Call fetchSuppliers when the page loads
+document.addEventListener("DOMContentLoaded", fetchSuppliers);
+
   
 
 
@@ -129,6 +142,9 @@ const validOptions = [
         event.preventDefault(); // Prevent form from reloading
 
         // Capture form data
+        const supplierValue = document.getElementById("supplier-select").value;
+        const supplierId = supplierValue.split(" - ")[0]; // Extract only the supplier ID
+        
         const itemData = {
             name: document.getElementById("itemName").value,
             category: document.getElementById("itemCategory").value,
@@ -136,8 +152,10 @@ const validOptions = [
             unit_price: parseFloat(document.getElementById("unitPrice").value),
             department: document.getElementById("department").value,
             received_date: document.getElementById("receivedDate").value,
-            remarks: document.getElementById("remarks").value
+            remarks: document.getElementById("remarks").value,
+            supplier: supplierId // Store only the supplier ID
         };
+        
 
         // Send data to Flask backend
         fetch("/api/update", {

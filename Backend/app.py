@@ -2,7 +2,7 @@ import os
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
 from flask_sqlalchemy import SQLAlchemy
 import bcrypt
-import uuid
+
 
 # Get the absolute path of the backend directory
 base_dir = os.path.abspath(os.path.dirname(__file__))
@@ -170,64 +170,57 @@ def get_suppliers():
     return jsonify(suppliers_list)  # Return JSON response
 
 
-# @app.route('/api/update', methods=['POST'])
-# def api_update():
-#     try:
-#         data = request.get_json()
+@app.route('/api/update', methods=['POST'])
+def api_update():
+    try:
+        data = request.get_json()
 
-#         item_name = data["name"]
-#         category = data["category"]
-#         quantity = data["quantity"]
-#         unit_price = data["unit_price"]
-#         department_name = data["department"]
-#         received_date = data["received_date"]
-#         remarks = data["remarks"]
+        item_name = data["name"]
+        category = data["category"]
+        quantity = data["quantity"]
+        unit_price = data["unit_price"]
+        department_name = data["department"]
+        received_date = data["received_date"]
+        remarks = data["remarks"]
+        supplier_id = data["supplier"]
 
-#         # Check if item exists
-#         existing_item = Items.query.filter_by(item_name=item_name).first()
+        # Check if item exists
+        existing_item = Items.query.filter_by(item_name=item_name).first()
 
-#         if existing_item:
-#             # If item exists, update quantity and use its supplier_id
-#             existing_item.quantity += quantity
-#             supplier_id = existing_item.supplier_id  # Get existing supplier_id
-#             db.session.commit()
-#             item_id = existing_item.item_id
-#         else:
-#             # If item is new, generate new IDs
-#             item_id = str(uuid.uuid4())[:8]
-#             supplier_id = str(uuid.uuid4())[:8]
+        if existing_item:
+            # If item exists, update quantity
+            existing_item.quantity += quantity
+            db.session.commit()
+            item_id = existing_item.item_id  # Get existing item_id
+        else:
+            # If item is new, insert it without manually assigning an ID
+            new_item = Items(
+                item_name=item_name,
+                category=category,
+                quantity=quantity,
+                unit_price=unit_price,
+                department_name=department_name,
+                supplier_id=supplier_id
+            )
+            db.session.add(new_item)
+            db.session.flush()  # Assigns item_id without committing
+            item_id = new_item.item_id  # Retrieve auto-generated ID
 
-#             new_item = Items(
-#                 item_id=item_id,
-#                 item_name=item_name,
-#                 category=category,
-#                 quantity=quantity,
-#                 unit_price=unit_price,
-#                 department_name=department_name,
-#                 supplier_id=supplier_id
-#             )
-#             db.session.add(new_item)
-#             db.session.commit()
+        # Insert into StoreReceipt (without manual ID)
+        new_receipt = StoreReceipt(
+            item_id=item_id,
+            supplier_id=supplier_id,
+            quantity_received=quantity,
+            received_date=received_date,
+            remarks=remarks
+        )
+        db.session.add(new_receipt)
+        db.session.commit()
 
-#         # Insert into StoreReceipt including supplier_id
-#         receipt_id = str(uuid.uuid4())[:8]
+        return jsonify({"message": "Item added successfully!"})
 
-#         new_receipt = StoreReceipt(
-#             receipt_id=receipt_id,
-#             item_id=item_id,
-#             supplier_id=supplier_id,  # Now we include supplier_id here!
-#             quantity_received=quantity,
-#             received_date=received_date,
-#             remarks=remarks
-#         )
-#         db.session.add(new_receipt)
-#         db.session.commit()
-
-#         return jsonify({"message": "Item added successfully!"})
-
-#     except Exception as e:
-#         return jsonify({"error": str(e)})
-
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400  # Fix response syntax
 
 if __name__ == "__main__":
     print("Template folder:", os.path.abspath(app.template_folder))
