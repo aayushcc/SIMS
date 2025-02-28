@@ -22,6 +22,28 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://root:bbu%25%263786bvi%40@localh
 app.config['SECRET_KEY'] = 'your_secret_key'  # Change to a strong, unique key
 db = SQLAlchemy(app)
 
+class Items(db.Model):
+    item_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    item_name = db.Column(db.String(100), unique=True, nullable=False)
+    category = db.Column(db.String(50), nullable=True)
+    quantity = db.Column(db.Integer, nullable=False)
+    unit_price = db.Column(db.Float, nullable=False)
+    department_name = db.Column(db.String(50), nullable=False)
+    
+class Supplier(db.Model):
+    __tablename__ = 'suppliers'
+    supplier_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    supplier_name = db.Column(db.String(100), nullable=False)
+    contact_info = db.Column(db.String(255), nullable=True)
+
+class StoreReceipt(db.Model):
+    receipt_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    item_id = db.Column(db.Integer, db.ForeignKey('items.item_id'), nullable=False)
+    supplier_id = db.Column(db.Integer, db.ForeignKey('suppliers.supplier_id'), nullable=False)
+    quantity_received = db.Column(db.Integer, nullable=False)
+    received_date = db.Column(db.String(20), nullable=False)
+    remarks = db.Column(db.String(200), nullable=True)
+
 class Users(db.Model):
     user_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     name = db.Column(db.String(100), nullable=False)
@@ -52,7 +74,7 @@ def login():
             password = data.get('password')
             if not email or not password:
                 return jsonify({'success': False, 'error': 'Email and password are required'})
-            
+
             users = Users.query.filter_by(email=email).first()
             if users and users.check_password(password):
                 session['user_id'] = users.user_id
@@ -88,21 +110,6 @@ def inventory():
         return redirect(url_for('login'))
     return render_template("inventory.html")
 
-# class Items(db.Model):
-#     __tablename__ = 'items'
-#     item_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-#     item_name = db.Column(db.String(100), nullable=False)
-#     category = db.Column(db.String(100), nullable=True)  # only category is nullable
-#     quantity = db.Column(db.Integer, nullable=False)
-#     unit_price = db.Column(db.String(50), nullable=False)
-
-#     def __init__(self, item_name, category, quantity, unit_price):
-#         self.item_name = item_name
-#         self.category = category
-#         self.quantity = quantity
-#         self.unit_price = unit_price
-
-
 
 @app.route('/api/inventory')
 def api_inventory():
@@ -132,33 +139,6 @@ def update():
         return redirect(url_for('login'))
     return render_template("update.html")
 
-# Define the Items table
-class Items(db.Model):
-    item_id = db.Column(db.String(8), primary_key=True)
-    item_name = db.Column(db.String(100), unique=True, nullable=False)
-    category = db.Column(db.String(50), nullable=True)
-    quantity = db.Column(db.Integer, nullable=False)
-    unit_price = db.Column(db.Float, nullable=False)
-    department_name = db.Column(db.String(50), nullable=False)
-    supplier_id = db.Column(db.String(8), nullable=False)
-
-# Define the Supplier table
-class Supplier(db.Model):
-    __tablename__ = 'suppliers' 
-    supplier_id = db.Column(db.Integer, primary_key=True)
-    supplier_name = db.Column(db.String(100), nullable=False)
-    contact_info = db.Column(db.String(255), nullable=True)
-
-# Define the StoreReceipt table
-class StoreReceipt(db.Model):
-    receipt_id = db.Column(db.String(8), primary_key=True)
-    item_id = db.Column(db.String(8), db.ForeignKey('items.item_id'), nullable=False)
-    supplier_id = db.Column(db.String(8), db.ForeignKey('supplier.supplier_id'), nullable=False)
-    quantity_received = db.Column(db.Integer, nullable=False)
-    received_date = db.Column(db.String(20), nullable=False)
-    remarks = db.Column(db.String(200), nullable=True)
-
-
 @app.route('/get_suppliers')
 def get_suppliers():
     # Query all suppliers from the database
@@ -175,38 +155,36 @@ def api_update():
     try:
         data = request.get_json()
 
-        item_name = data["name"]
-        category = data["category"]
-        quantity = data["quantity"]
-        unit_price = data["unit_price"]
-        department_name = data["department"]
-        received_date = data["received_date"]
-        remarks = data["remarks"]
-        supplier_id = data["supplier"]
+        item_name = data.get("name")
+        category = data.get("category")
+        quantity = int(data.get("quantity", 0))
+        unit_price = float(data.get("unit_price", 0))
+        department_name = data.get("department")
+        received_date = data.get("received_date")
+        remarks = data.get("remarks")
+        supplier_id = int(data.get("supplier", 0))
 
-        # Check if item exists
-        existing_item = Items.query.filter_by(item_name=item_name).first()
+        # Check if item already exists in the same category
+        existing_item = Items.query.filter_by(item_name=item_name, category=category).first()
 
         if existing_item:
-            # If item exists, update quantity
+            # Update existing item's quantity
             existing_item.quantity += quantity
-            db.session.commit()
-            item_id = existing_item.item_id  # Get existing item_id
+            item_id = existing_item.item_id
         else:
-            # If item is new, insert it without manually assigning an ID
+            # Insert new item
             new_item = Items(
                 item_name=item_name,
                 category=category,
                 quantity=quantity,
                 unit_price=unit_price,
                 department_name=department_name,
-                supplier_id=supplier_id
-            )
+                            )
             db.session.add(new_item)
-            db.session.flush()  # Assigns item_id without committing
-            item_id = new_item.item_id  # Retrieve auto-generated ID
+            db.session.commit()  # Commit right away
+            item_id = new_item.item_id  # Retrieve the auto-generated ID
 
-        # Insert into StoreReceipt (without manual ID)
+        # Insert into StoreReceipt only once after item insertion/update
         new_receipt = StoreReceipt(
             item_id=item_id,
             supplier_id=supplier_id,
@@ -215,12 +193,14 @@ def api_update():
             remarks=remarks
         )
         db.session.add(new_receipt)
-        db.session.commit()
+        db.session.commit()  # Commit after adding receipt
 
-        return jsonify({"message": "Item added successfully!"})
+        return jsonify({"message": "Item added/updated successfully!"})
 
     except Exception as e:
-        return jsonify({"error": str(e)}), 400  # Fix response syntax
+        db.session.rollback()  # Rollback in case of failure
+        return jsonify({"error": str(e)}), 400
+
 
 if __name__ == "__main__":
     print("Template folder:", os.path.abspath(app.template_folder))
