@@ -179,9 +179,9 @@ def api_update():
                 quantity=quantity,
                 unit_price=unit_price,
                 department_name=department_name,
-                            )
+        )
             db.session.add(new_item)
-            db.session.commit()  # Commit right away
+            db.session.flush()  # Commit right away
             item_id = new_item.item_id  # Retrieve the auto-generated ID
 
         # Insert into StoreReceipt only once after item insertion/update

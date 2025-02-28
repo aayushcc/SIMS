@@ -3,7 +3,11 @@ document.addEventListener("DOMContentLoaded", function () {
   fetchInventory();
   fetchSuppliers();
 
-  document.getElementById("addForm").addEventListener("submit", addItem);
+  const form = document.getElementById("addForm");
+  if (!form.hasEventListener) {
+      form.addEventListener("submit", addItem);
+      form.hasEventListener = true; // Prevent multiple listeners
+  }
 });
 
 function fetchInventory() {
@@ -77,10 +81,12 @@ function addItem(event) {
   })
   .then(response => response.json())
   .then(data => {
-      alert(data.message); // Show success message
+      alert(data.message); // S how success message
       document.getElementById("addForm").reset(); // Clear form after submission
   })
-  .catch(error => console.error("Error:", error));
+  .catch(error => {
+    console.error("Error:", error);
+});
 }
 
 function fetchSuppliers() {

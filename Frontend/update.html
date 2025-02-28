@@ -65,14 +65,6 @@
                     <button type="submit">Add Item</button>
                 </form>
 
-                <!-- Remove Item Form -->
-                <form id="removeForm" onsubmit="removeItem(event)">
-                    <h3>Remove Item</h3>
-                    <input type="text" id="removeItemName" placeholder="Item Name" required>
-                    <input type="number" id="quantity" placeholder="Item Quantity" required>
-                    <button type="submit">Remove Item</button>
-                </form>
-            </div>
     </main>
     <script src="{{ url_for('static', filename='js/index.js') }}"></script>
 </body>
