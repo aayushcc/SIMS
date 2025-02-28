@@ -27,8 +27,34 @@
     </nav>
 
     <main>
-             <h2>Report</h2>
-                  <p>Feature coming soon!</p>
+        <h2>Equipment Lifetime Prediction Models</h2>
+    
+        <div class="models-container">
+            {% for model in range(1,5) %}
+            <div class="model-card">
+                <h3>Equipment Model {{ model }}</h3>
+                
+                <div class="input-group">
+                    <label>Used Time (hours):</label>
+                    <input type="number" id="used_time_{{ model }}" step="any" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Load Factor (%):</label>
+                    <input type="number" id="load_factor_{{ model }}" step="any" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Ambient Temp (Â°C):</label>
+                    <input type="number" id="ambient_temp_{{ model }}" step="any" required>
+                </div>
+                
+                <button onclick="predict({{ model }})">Predict Lifetime</button>
+
+                <div id="result_{{ model }}" class="result"></div>
+            </div>
+            {% endfor %}
+        </div>
 
     </main>
     

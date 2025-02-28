@@ -2,6 +2,7 @@ import os
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
 from flask_sqlalchemy import SQLAlchemy
 import bcrypt
+import joblib
 
 
 # Get the absolute path of the backend directory
@@ -14,8 +15,10 @@ frontend_path = os.path.join(base_dir, "../frontend")
 app = Flask(
     __name__,
     template_folder=frontend_path,  # Points to the folder containing your HTML files
-    static_folder=os.path.join(frontend_path, "static")  # Points to frontend/static for assets
+    static_folder=os.path.join(frontend_path, "static"), # Points to frontend/static for assets
 )
+
+models_folder = os.path.join(frontend_path, "models")
 
 # MySQL connection string format: 'mysql://username:password@hostname/database_name'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://root:bbu%25%263786bvi%40@localhost:3306/inventory'
@@ -133,6 +136,9 @@ def report():
         return redirect(url_for('login'))
     return render_template("report.html")
 
+
+
+
 @app.route('/update')
 def update():
     if 'user_id' not in session:
@@ -200,6 +206,37 @@ def api_update():
     except Exception as e:
         db.session.rollback()  # Rollback in case of failure
         return jsonify({"error": str(e)}), 400
+    
+
+models = {
+    1: joblib.load(os.path.join(models_folder, 'model1.pkl')),
+    2: joblib.load(os.path.join(models_folder, 'model2.pkl')),
+    3: joblib.load(os.path.join(models_folder, 'model3.pkl')),
+    4: joblib.load(os.path.join(models_folder, 'model4.pkl'))
+}
+
+def compute_operating_parameter(used_time, load_factor, ambient_temp):
+    return (used_time / 1000) * (load_factor / 100) * (ambient_temp + 273.15)
+
+
+@app.route('/predict', methods=['POST'])
+def predict():
+    try:
+        data = request.get_json()
+        model_id = int(data['model_id'])
+        inputs = data['inputs']
+
+        op = compute_operating_parameter(
+            inputs['used_time'],
+            inputs['load_factor'],
+            inputs['ambient_temp']
+        )
+
+        prediction = models[model_id].predict([[op]])[0]
+        return jsonify({'prediction': f'{prediction:.1f} hours'})
+
+    except Exception as e:
+        return jsonify({'error': str(e)}), 400
 
 
 if __name__ == "__main__":
