@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purwanchal Campus Inventory Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/update.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <a href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="logo">
+            </a>
+        </div>
+
+        <div class="header">
+                <h1>Inventory Management System</h1>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
+            <li><a href="{{ url_for('update') }}">Update</a></li>
+            <li><a href="{{ url_for('closing') }}">Closing</a></li>
+            <li><a href="{{ url_for('report') }}">Report</a></li>
+        </ul>
+    </nav>
+    <main>
+
+            <h2>Closing Items</h2>
+            <div class="form-container">
+
+                <form id="closingForm" >
+                    <h3>Closing Item</h3>
+                    <input type="text" id="itemName" placeholder="Item Name" required>
+                    <input type="number" id="itemQuantity" placeholder="Quantity" required>
+                    <input type="date" id="closeddata" placeholder="Closing Date" required>
+                  
+                    <button type="submit">close Item</button>
+                </form>
+            </div>
+    </main>
+    <script src="{{ url_for('static', filename='js/closing.js') }}"></script>
+</body>
+</html>

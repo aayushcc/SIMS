@@ -37,6 +37,7 @@
             <li><a href="{{ url_for('home') }}">Home</a></li>
             <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
             <li><a href="{{ url_for('update') }}">Update</a></li>
+            <li><a href="{{ url_for('closing') }}">Closing</a></li>
             <li><a href="{{ url_for('report') }}">Report</a></li>
         </ul>
     </nav>
@@ -62,138 +63,8 @@
                     </datalist>
                     <button type="submit">Add Item</button>
                 </form>
-
-                <form id="closingForm" >
-                    <h3>Closing Item</h3>
-                    <input type="text" id="itemName1" placeholder="Item Name" required>
-                    <input type="number" id="itemQuantity1" placeholder="Quantity" required>
-                    <input type="date" id="closeddata1" placeholder="Closing Date" required>
-                    <input type="text" id="remarks1" placeholder="Remarks" >
-
-                    <button type="submit">close Item</button>
-                </form>
             </div>
     </main>
-    <!-- <script src="{{ url_for('static', filename='js/index.js') }}"></script> -->
-     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-        
-        fetchSuppliers();
-
-        const form = document.getElementById("addForm");
-        if (!form.hasEventListener) {
-            form.addEventListener("submit", addItem);
-            form.hasEventListener = true; // Prevent multiple listeners
-        }
-
-        const form1 = document.getElementById("closingForm");
-        if (!form1.hasEventListener) {
-            form1.addEventListener("submit", closeItem);
-            form1.hasEventListener = true; // Prevent multiple listeners
-        }
-        });
-        
-                
-        function addItem(event) {
-        event.preventDefault(); // Prevent form from reloading
-            console.log("Adding item...");
-        const supplierValue = document.getElementById("supplierInput").value;
-        const supplierId = supplierValue.split(" - ")[0]; // Extract only the supplier ID
-
-        const itemData = {
-            name: document.getElementById("itemName").value,
-            category: document.getElementById("itemCategory").value,
-            quantity: parseInt(document.getElementById("itemQuantity").value),
-            unit_price: parseFloat(document.getElementById("unitPrice").value),
-            department: document.getElementById("departmentInput").value, // Fixed
-            received_date: document.getElementById("receivedDate").value,
-            remarks: document.getElementById("remarks").value,
-            supplier: supplierId // Store only the supplier ID
-            };
-
-        fetch("/api/update", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(itemData)
-            } )
-        .then(response => response.json())
-        .then(data => {
-            alert(data.message); // S how success message
-            document.getElementById("addForm").reset(); // Clear form after submission
-        })
-        .catch(error => {
-            console.error("Error:", error);
-        });
-        }
-
-        function closeItem(event) {
-    event.preventDefault(); // Prevent page refresh
-    console.log("Closing item...");
-
-    const itemData1 = {
-        name: document.getElementById("itemName1").value,
-        quantity: parseInt(document.getElementById("itemQuantity1").value),
-        closed_date: document.getElementById("closeddata1").value,  
-        remarks: document.getElementById("remarks1").value,  
-    };
-
-    // Validate inputs before sending request
-    if (!itemData1.name || isNaN(itemData1.quantity) || !itemData1.closed_date) {
-        alert("Please fill all required fields correctly.");
-        return;
-    }
-
-    fetch("/api/update1", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(itemData1),
-    })
-    .then(response => {
-        if (!response.ok) {
-            return response.json().then(err => { throw new Error(err.error); });
-        }
-        return response.json();
-    })
-    .then(data => {
-        alert(data.message);
-        document.getElementById("closingForm").reset();
-    })
-    .catch(error => {
-        console.error("Error:", error);
-        alert("Error closing item: " + error.message);
-    });
-}
-
-
-
-function fetchSuppliers() {
-  fetch('/get_suppliers')
-      .then(response => response.json())
-      .then(suppliers => {
-          const dataList = document.getElementById('supplierList');
-          dataList.innerHTML = ''; // Clear previous options
-
-          suppliers.forEach(supplier => {
-              const option = document.createElement('option');
-              option.value = `${supplier.supplier_id} - ${supplier.supplier_name}`;
-              dataList.appendChild(option);
-          });
-      })
-      .catch(error => console.error('Error fetching suppliers:', error));
-}
-
-            // Validate supplier input
-            document.getElementById('supplierInput').addEventListener('blur', function () {
-            const inputField = document.getElementById('supplierInput');
-            const dataList = document.getElementById('supplierList');
-            const validOptions = Array.from(dataList.options).map(option => option.value);
-
-            if (!validOptions.includes(inputField.value)) {
-                alert("Please select a valid supplier from the list.");
-                inputField.value = ""; // Clear input if invalid
-            }
-            });
-
-     </script>
+    <script src="{{ url_for('static', filename='js/update.js') }}"></script>
 </body>
 </html>

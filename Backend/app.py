@@ -48,11 +48,11 @@ class StoreReceipt(db.Model):
     remarks = db.Column(db.String(200), nullable=True)
 
 class Itemhistory(db.Model):
+    __tablename__ = 'item_history'
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     item_name = db.Column(db.String(100), unique=True, nullable=False)
     quantity = db.Column(db.Integer, nullable=False)
     closed_date = db.Column(db.String(20), nullable=False)
-    remarks = db.Column(db.String(200), nullable=True)
 
 class Users(db.Model):
     user_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
@@ -108,6 +108,7 @@ def login():
                 flash('Invalid email or password', 'danger')
     return render_template("login.html")
 
+
 @app.route('/home')
 def home():
     if 'user_id' not in session:
@@ -119,6 +120,24 @@ def inventory():
     if 'user_id' not in session:
         return redirect(url_for('login'))
     return render_template("inventory.html")
+
+@app.route('/report')
+def report():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    return render_template("report.html")
+
+@app.route('/update')
+def update():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    return render_template("update.html")
+
+@app.route('/closing')
+def closing():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    return render_template("closing.html")
 
 
 @app.route('/api/inventory')
@@ -136,21 +155,6 @@ def api_inventory():
 
     return jsonify({'success': True, 'inventory': inventory_data})
 
-
-@app.route('/report')
-def report():
-    if 'user_id' not in session:
-        return redirect(url_for('login'))
-    return render_template("report.html")
-
-
-
-
-@app.route('/update')
-def update():
-    if 'user_id' not in session:
-        return redirect(url_for('login'))
-    return render_template("update.html")
 
 @app.route('/get_suppliers')
 def get_suppliers():
@@ -214,15 +218,14 @@ def api_update():
         db.session.rollback()  # Rollback in case of failure
         return jsonify({"error": str(e)}), 400
     
-@app.route('/api/update1', methods=['POST'])
-def api_update1():
+@app.route('/api/closing', methods=['POST'])
+def api_closing():
     try:
         data = request.get_json()
 
         item_name = data.get("name")
         quantity = int(data.get("quantity", 0))
         closed_date = data.get("closed_date")
-        remarks = data.get("remarks")
 
         # Check if item exists in "items" table
         existing_item = Items.query.filter_by(item_name=item_name).first()
@@ -230,12 +233,10 @@ def api_update1():
         if not existing_item:
             return jsonify({"error": "Item not found!"}), 404
 
-        item_id = existing_item.item_id
-
         # Check if the quantity to be subtracted is valid
         if existing_item.quantity < quantity:
             return jsonify({"error": "Not enough stock available!"}), 400
-
+       
         # Subtract the quantity
         existing_item.quantity -= quantity
 
@@ -244,13 +245,8 @@ def api_update1():
             item_name=item_name,
             closed_date=closed_date,
             quantity=quantity,
-            remarks=remarks
         )
         db.session.add(new_history)
-
-        # If quantity becomes zero, remove item from "items" table
-        if existing_item.quantity == 0:
-            db.session.delete(existing_item)
 
         # Commit all changes
         db.session.commit()
