@@ -16,16 +16,39 @@ body {
 }
 
 
+/* Style each input field */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[list],
+select {
+    padding: 10px;
+    margin: 5px 0; /* Adds vertical spacing between input fields */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
 h1 {
     text-align: center;
-    color: rgb(169, 9, 255);
+    color: #D3D3D3;
 }
 
 h2 {
     text-align: center;
     position: relative;
     top: 140px;
-    color: rgb(169, 9, 255);
+    color:#a2a2a2;
+}
+
+h3 {
+    text-align: center;
+    color: #a2a2a2;
+}
+
+label {
+    font-size: 1.2rem;
+    color: #a2a2a2;
 }
 
 
