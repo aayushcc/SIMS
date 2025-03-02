@@ -26,7 +26,7 @@ h2 {
     text-align: center;
     position: relative;
     top: 150px;
-    color: rgb(255, 255, 255);
+    color: rgb(189, 189, 189);
 }
 
 h3 {
@@ -100,10 +100,10 @@ h3 {
     transition: background-color 0.3s, color 0.3s; /* Smooth transitions */
 }
 
-/* Hover effect - Transparent Dark */
 .nav-links a:hover {
-    background-color: rgba(0, 0, 0, 0.8); /* Transparent dark effect */
-    color: #ddd; /* Lighter text color on hover */
+    
+    text-decoration: underline;
+    color: #725afb; 
 }
 
 
@@ -151,7 +151,7 @@ button {
 }
 
 button:hover {
-    background-color: #45a049;
+    background-color: #314f33;
 }
 
 .result {
